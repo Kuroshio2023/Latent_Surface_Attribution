@@ -24,9 +24,8 @@ Instead of integrating gradients along a 1D path between a baseline and an input
 Let $f: \mathbb{R}^n \to \mathbb{R}$ be a model, and $D: \mathbb{R}^d \to \mathbb{R}^n$ be a latent decoder (e.g., a VAE decoder) mapping a low-dimensional latent space to the input space. We define a 2D latent surface $z(\sigma, \tau): [0, 1]^2 \to \mathbb{R}^d$. 
 
 The total attribution mass flowing through the surface is:
-$$
-S_{\text{attr}}[z] = \int_{[0,1]^2} \lVert \nabla f(D(z(\sigma, \tau))) \rVert_1 \sqrt{\det g(\sigma, \tau)} \, d\sigma d\tau
-$$
+
+$$S_{\mathrm{attr}}[z] = \int_{[0,1]^2} \Vert \nabla f(D(z(\sigma, \tau))) \Vert_1 \sqrt{\det g(\sigma, \tau)} \, d\sigma d\tau$$
 
 where:
 - $\nabla f(D(z)) \in \mathbb{R}^n$ is the gradient of the model output with respect to the input.
@@ -35,10 +34,10 @@ where:
 - $\sqrt{\det g}$ measures the local surface area expansion in input space.
 
 ### Per-Feature Decomposition
+
 The total score decomposes into per-feature attributions:
-$$
-S_{\text{attr}}(i) = \int_{[0,1]^2} \left| \frac{\partial f}{\partial x_i}(D(z(\sigma, \tau))) \right| \sqrt{\det g(\sigma, \tau)} \, d\sigma d\tau
-$$
+
+$$S_{\mathrm{attr}}(i) = \int_{[0,1]^2} \left| \frac{\partial f}{\partial x_i}(D(z(\sigma, \tau))) \right| \sqrt{\det g(\sigma, \tau)} \, d\sigma d\tau$$
 
 ### Surface Constraints
 To ensure the surface is meaningful, stable, and comparable across inputs, we optimize $z(\sigma, \tau)$ subject to:
