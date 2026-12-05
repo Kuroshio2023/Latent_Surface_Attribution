@@ -24,9 +24,9 @@ Instead of integrating gradients along a 1D path between a baseline and an input
 Let $f: \mathbb{R}^n \to \mathbb{R}$ be a model, and $D: \mathbb{R}^d \to \mathbb{R}^n$ be a latent decoder (e.g., a VAE decoder) mapping a low-dimensional latent space to the input space. We define a 2D latent surface $z(\sigma, \tau): [0, 1]^2 \to \mathbb{R}^d$. 
 
 The total attribution mass flowing through the surface is:
-$$
+$
 S_{\text{attr}}[z] = \int_{[0,1]^2} \|\nabla f(D(z(\sigma, \tau)))\|_1 \sqrt{\det g(\sigma, \tau)} \, d\sigma d\tau
-$$
+$
 
 where:
 - $\nabla f(D(z)) \in \mathbb{R}^n$ is the gradient of the model output with respect to the input.
@@ -36,9 +36,9 @@ where:
 
 ### Per-Feature Decomposition
 The total score decomposes into per-feature attributions:
-$$
+$
 S_{\text{attr}}(i) = \int_{[0,1]^2} \left| \frac{\partial f}{\partial x_i}(D(z(\sigma, \tau))) \right| \sqrt{\det g(\sigma, \tau)} \, d\sigma d\tau
-$$
+$
 
 ### Surface Constraints
 To ensure the surface is meaningful, stable, and comparable across inputs, we optimize $z(\sigma, \tau)$ subject to:
@@ -123,9 +123,9 @@ python scripts/run_lsa.py
 
 ### 1. Surface Parameterization (`lsa/surface.py`)
 The latent surface is parameterized using a Multi-Layer Perceptron (MLP) that takes the 2D coordinates $(\sigma, \tau) \in [0, 1]^2$ and outputs a $d$-dimensional latent vector. To strictly enforce the centering constraint $z(0.5, 0.5) = z_0$, we subtract the raw MLP output at the center:
-$$
+$
 z(\sigma, \tau) = z_0 + \text{MLP}(\sigma, \tau) - \text{MLP}(0.5, 0.5)
-$$
+$
 
 ### 2. Attribution Computation (`lsa/attribution.py`)
 We compute the surface area and attributions using a 2D grid. 
@@ -136,9 +136,9 @@ We compute the surface area and attributions using a 2D grid.
 
 ### 3. Fixed Area Optimization (`scripts/run_lsa.py`)
 To ensure the surface area is constant (e.g., $A_0 = 1.0$), we treat the surface parameters as learnable weights and optimize them using Adam:
-$$
+$
 \mathcal{L} = (A[z] - A_0)^2
-$$
+$
 This forces the surface to expand or contract locally to maintain a fixed geometric scale before attributions are calculated.
 
 ---
